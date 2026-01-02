@@ -1,0 +1,46 @@
+﻿@model CidadaosDoFuturo.Models.Solicitacao
+
+@{
+    ViewData["Title"] = "Responder Dúvida";
+}
+
+<h1>💡 Responder ao Aluno</h1>
+<hr />
+
+<div class="card shadow-sm">
+    <div class="card-header bg-warning">
+        <strong>Dúvida de:</strong> @Model.NomeAluno (@Model.Materia)
+    </div>
+    <div class="card-body">
+        <p class="card-text"><em>"@Model.Duvida"</em></p>
+    </div>
+</div>
+
+<br />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Responder">
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="NomeAluno" />
+            <input type="hidden" asp-for="Materia" />
+            <input type="hidden" asp-for="Duvida" />
+            <input type="hidden" asp-for="Contato" />
+
+            <div class="form-group mb-3">
+                <label class="control-label fw-bold">Quem está ajudando? (Seu Nome)</label>
+                <input asp-for="NomeRespondente" class="form-control" required />
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="control-label fw-bold">Sua Resposta / Orientação:</label>
+                <textarea asp-for="Resposta" class="form-control" rows="5" required placeholder="Escreva aqui a solução..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Enviar Resposta" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>

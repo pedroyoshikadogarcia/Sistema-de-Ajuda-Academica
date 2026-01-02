@@ -1,0 +1,99 @@
+﻿@model IEnumerable<CidadaosDoFuturo.Models.Solicitacao>
+
+@{
+    ViewData["Title"] = "Sistema de Ajuda";
+}
+
+<style>
+    .status-pendente {
+        background-color: #fffdf0 !important;
+        border-bottom: 2px solid #ffda6a !important;
+    }
+
+    .status-resolvido {
+        background-color: #f0fff4 !important;
+        border-bottom: 2px solid #85ea9d !important;
+    }
+
+    .card-edu {
+        transition: all 0.3s ease;
+        border: 1px solid #dee2e6;
+    }
+
+        .card-edu:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+    .hero-edu {
+        background-color: #fff;
+        border: 1px solid #eee;
+        border-top: 5px solid #4582ec;
+        border-radius: 8px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+    }
+</style>
+
+<div class="hero-edu text-center shadow-sm">
+    <h1 class="display-6 fw-bold text-primary">🎓 EduConnect</h1>
+    <p class="text-muted">Sistema de Ajuda Acadêmica</p>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <a asp-action="Create" class="btn btn-primary shadow-sm px-4"><strong>+</strong> Nova Solicitação</a>
+    </div>
+    <div class="col-md-6 text-md-end">
+        <form asp-action="Index" method="get" class="d-inline-flex align-items-center p-1 bg-light rounded border">
+            <select name="filtroStatus" class="form-select form-select-sm border-0 bg-transparent fw-bold" onchange="this.form.submit()">
+                <option value="" selected="@(ViewData["FiltroAtual"] == null)">📋 Ver Tudo</option>
+                <option value="Pendentes" selected="@((string)ViewData["FiltroAtual"] == "Pendentes")">⏳ Pendentes</option>
+                <option value="Resolvidas" selected="@((string)ViewData["FiltroAtual"] == "Resolvidas")">✅ Resolvidas</option>
+            </select>
+        </form>
+    </div>
+</div>
+
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 card-edu shadow-sm">
+
+                <div class="card-header d-flex justify-content-between @(item.Resolvido ? "status-resolvido" : "status-pendente")">
+                    <span class="fw-bold text-dark">@item.Materia</span>
+                    <small class="text-muted">@item.NomeAluno</small>
+                </div>
+
+                <div class="card-body">
+                    <p class="card-text fs-5">"@item.Duvida"</p>
+
+                    @if (item.Resolvido)
+                    {
+                        <div class="mt-3 p-2 bg-white border rounded">
+                            <small class="text-success fw-bold">Resposta de @item.NomeRespondente:</small>
+                            <p class="mb-0 small italic">@item.Resposta</p>
+                        </div>
+                    }
+                </div>
+
+                <div class="card-footer bg-white border-top-0 pb-3">
+                    <div class="d-grid">
+                        @if (!item.Resolvido)
+                        {
+                            <a asp-action="Responder" asp-route-id="@item.Id" class="btn btn-outline-warning btn-sm text-dark fw-bold">💬 Oferecer Ajuda</a>
+                        }
+                        else
+                        {
+                            <button class="btn btn-light btn-sm disabled">Encerrado</button>
+                        }
+                    </div>
+                    <div class="text-center mt-2">
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="text-danger small text-decoration-none opacity-50">Excluir</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
